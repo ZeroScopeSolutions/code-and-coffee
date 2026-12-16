@@ -5,7 +5,7 @@ function NetworkMenu {
     Write-Host "2. Ping or Traceroute to a host"
     Write-Host "3. Test TCP port"
     Write-Host "4. DNS Lookup "
-    Write-Host "q. Quit "
+    Write-Host "5. Quit "
     Write-Host "===================================" -ForegroundColor Green
 }
 
@@ -28,21 +28,21 @@ do {
         '3' {
             $ip = Read-Host "Enter An IP address or domain"
             $port = Read-Host "Enter TCP Port Number"
-            Test-NetConnection -ComputerName $ip -Port $port
+            Test-NetConnection hostname $ip -Port $port
             Pause
         }
 
         '4' {
             $dns = Read-Host "Enter DNS to resolve"
             Clear-DnsClientCache
-            Write-Host "DNS Cache Flushed" -ForegroundColor Green
+            Write-Host "DNS Cache Flushed" -ForegroundColor Cyan
             if ($dns) {
                 Resolve-DnsName -Name $dns
             }
             Pause
         }
 
-        'q' { Write-Host "Exiting..." }
+        '5' { Write-Host "Exiting..." }
         default { Write-Host "Invalid selection." -ForegroundColor Red; Start-Sleep -Seconds 1 }
     }
 } while ($choice -ne 'q')
