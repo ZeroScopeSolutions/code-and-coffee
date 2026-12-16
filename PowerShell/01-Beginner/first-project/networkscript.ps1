@@ -1,7 +1,7 @@
 function NetworkMenu {
     Clear-Host
     Write-Host "===== Network Diagnostic Tool =====" -ForegroundColor Green
-    Write-Host "1. View Local IP and Gateway Info "
+    Write-Host "1. View Local IP and Gateway Info " 
     Write-Host "2. Ping or Traceroute to a host"
     Write-Host "3. Test TCP port"
     Write-Host "4. DNS Lookup "
